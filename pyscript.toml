@@ -1,0 +1,5 @@
+[files]
+'./main.py' = ''
+
+[js_modules.main]
+'./test.js' = 'test'

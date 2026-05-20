@@ -1,0 +1,30 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="chat.css">
+        <link rel="shortcut icon" href="">
+        <script type='module' src="chat.js"></script>
+
+        <title>OBS Widgets</title>
+    </head>
+
+    <body>
+        <div class="container">
+            <div id="chat-container">
+                <div id="chat-messages">
+                    <!-- Chat messages will be appended here -->
+                </div>
+            </div>
+        </div>
+        <template id="message-template">
+            <div class="message">
+                <div class="meta-box">
+                    <span class="username"></span>
+                    <span class="badges"></span>
+                </div>
+                <span class="text"></span>
+            </div>
+        </template>
+    </body>
+</html>

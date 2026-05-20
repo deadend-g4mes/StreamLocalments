@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap');
+* {
+margin: 0;
+padding: 0;
+}
+#container {
+  font-family: sans-serif;
+  opacity: 0;
+  position: absolute;
+  left: 50px;
+  top: 50px;
+}
+#canvas{
+ position: relative;
+ left: 0px;
+ top: 0px;
+ place-items: center;
+}
+#spunitem{
+  position: absolute;
+}
+#video-center-piece video{
+  position: absolute;
+  width: 110%;
+}
+#image-center-piece img{
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+#result {
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  text-align: center;
+  font-size: 50px;
+  color: rgb(0, 0, 0);
+  text-shadow: 2px 2px 4px #ffffff;
+  visibility: hidden;
+}
