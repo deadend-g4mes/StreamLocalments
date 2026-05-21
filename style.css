@@ -1,0 +1,211 @@
+.widgets{
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Page layout */
+html, body{
+    height: 100%;
+}
+body{
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(135deg,#071024 0%, #071728 50%, #04131b 100%);
+    color: #e6eef8;
+    display: flex;
+    flex-direction: column; /* stack widgets and twitch button vertically */
+    align-items: center; /* center horizontally */
+    justify-content: flex-start; /* start from top */
+    padding-top: 0px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.widgets-container{
+    width: 100%;
+    padding: 36px 0px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 0px;
+    box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+    text-align: center;
+}
+
+h1{
+    margin: 0 0 16px 0;
+    font-size: 1.9rem;
+    letter-spacing: 0.4px;
+}
+
+.widget{
+    -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.widget:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 14px 36px rgba(2,6,23,0.6);
+}
+
+.widget:active{
+    transform: translateY(-2px);
+}
+
+.widget:focus{
+    outline: 3px solid rgba(99, 102, 241, 0.14);
+    outline-offset: 3px;
+}
+
+.widget::after{
+    content: '↗';
+    margin-left: 8px;
+    opacity: 0.85;
+    font-size: 0.9rem;
+}
+
+.twitch_setup{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px; /* roughly 50px under the widgets container */
+}
+
+.twitch-embed{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.broadcaster_auth{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9146FF 0%, #6B2AE8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    box-shadow: 0 8px 26px rgba(145,70,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.broadcaster_auth:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(107,42,232,0.22);
+}
+
+.broadcaster_auth:active{
+    transform: translateY(-1px);
+}
+
+.twitch_logo{
+    width: 20px;
+    height: auto;
+    display: block;
+}
+
+.bot_auth{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9146FF 0%, #6B2AE8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    box-shadow: 0 8px 26px rgba(145,70,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.bot_auth:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(107,42,232,0.22);
+}
+
+.bot_auth:active{
+    transform: translateY(-1px);
+}
+
+.twitch_connect{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9146FF 0%, #6B2AE8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    box-shadow: 0 8px 26px rgba(145,70,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.twitch_inputs{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+label{
+    padding-bottom: 2px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+input{
+    padding: 5px;
+}
+
+.setup_app{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9146FF 0%, #6B2AE8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    box-shadow: 0 8px 26px rgba(145,70,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.twitch-header{
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}

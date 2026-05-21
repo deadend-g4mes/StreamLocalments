@@ -3,30 +3,44 @@ from twitchAPI.oauth import UserAuthenticator
 from twitchAPI.type import AuthScope, ChatEvent
 from twitchAPI.chat import Chat, EventData, ChatEvent, ChatMessage, LeftEvent, ChatCommand
 from twitchAPI.eventsub.websocket import EventSubWebsocket
-from twitchAPI.object.eventsub import ChannelPointsCustomRewardRedemptionAddEvent, ChannelPointsCustomRewardRedemptionData
+from twitchAPI.object.eventsub import ChannelPointsCustomRewardRedemptionAddEvent
 import os
-from dotenv import load_dotenv
 
 
 class TwitchClient():
-    def __init__(self, socket):
-        load_dotenv()
-        self.app_secret = os.getenv("app_secret")
-        self.app_id = os.getenv("app_id")
-        self.neuron_token = os.getenv("neuron_token")
-        self.neuron_refresh = os.getenv("neuron_refresh")
-        self.rattman_token = os.getenv("rattman_token")
-        self.rattman_refresh = os.getenv("rattman_refresh")
+    def __init__(self, socket, secret, id, btoken, bfresh, brtoken, bresh):
+        self.app_secret = secret
+        self.app_id = id
+        self.bot_token = btoken
+        self.bot_refresh = bfresh
+        self.broadcaster_token = brtoken
+        self.broadcaster_refresh = bresh
         self.eventsub: EventSubWebsocket
         self.socket = socket
+        self.user_scope = [AuthScope.CHANNEL_BOT]
+        self.username
+
+    async def setup_app(self, app_id, app_secret):
+        self.app_id = app_id
+        self.app_secret = app_secret
+
+    async def bot_login(self):
+        self.twitch = await Twitch(self.app_id, self.app_secret)
+        #auth = UserAuthenticator(self.twitch, self.user_scope)
+        #self.bot_token, self.bot_refresh = await auth.authenticate()
+        await self.twitch.set_user_authentication(self.bot_token, self.user_scope, self.bot_refresh)
+
+    async def broadcaster_login(self):
+        self.subtwitch = await Twitch(self.app_id, self.app_secret)
+        auth = UserAuthenticator(self.twitch, self.user_scope)
+        self.broadcaster_token, self.broadcaster_refresh = await auth.authenticate()
+        await self.subtwitch.set_user_authentication(self.rattman_token, self.user_scope, self.broadcaster_refresh)
     
     async def run(self):
-        self.twitch = await Twitch(self.app_id, self.app_secret)
-        await self.twitch.set_user_authentication(self.neuron_token, [AuthScope.CHAT_READ, AuthScope.CHAT_EDIT], self.neuron_refresh)
         self.chat = await Chat(self.twitch)
 
-        self.subtwitch = await Twitch(self.app_id, self.app_secret)
-        await self.subtwitch.set_user_authentication(self.rattman_token, [AuthScope.CHANNEL_MANAGE_REDEMPTIONS], self.rattman_refresh)
+        self.broadcaster_id = self.twitch.get_users(logins=['rattmanthestupid'])
+
         self.eventsub = EventSubWebsocket(self.subtwitch)
 
         async def on_ready(ready_event: EventData):
@@ -51,6 +65,11 @@ class TwitchClient():
             with open('C:/Users/devis/OneDrive/Documents/OBS Stuff/SongData.txt', 'r') as file:
                 content = file.read()
                 await cmd.reply(f'The currently playing song is: {content}')
+            
+        async def newrewardadded(event: ChannelPointsCustomRewardRedemptionAddEvent):
+            data = event.event
+            data.reward.id
+            data.reward.title
 
         self.chat.start()
 
@@ -60,13 +79,15 @@ class TwitchClient():
 
         self.chat.register_event(ChatEvent.LEFT, on_left)
 
-        self.chat.register_command('currentsong', currentsong)
-
         self.eventsub.start()
 
-        await self.eventsub.listen_channel_points_custom_reward_redemption_add('1342562838', wheel_spin, '212f40fb-3663-4227-bfda-82b038d8decc')
+        await self.eventsub.listen_channel_points_custom_reward_add(self.broadcaster_id, newrewardadded)
 
-        await self.eventsub.listen_channel_points_custom_reward_redemption_add('1342562838', add_segment, '2b6704e4-9f6c-4824-8967-8c944e97a35b')
+    async def createchatcommand(self, cmd, callback):
+        self.chat.register_command(cmd, callback)
+
+    async def createcustomreward(self, cmd, callback, title):
+        await self.eventsub.listen_channel_points_custom_reward_redemption_add()
     
     async def terminate(self):
         self.chat.stop()

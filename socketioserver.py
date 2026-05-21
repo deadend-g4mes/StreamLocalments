@@ -1,14 +1,12 @@
 from aiohttp import web
 from aiohttp.web import GracefulExit
 import socketio
-from dotenv import load_dotenv
-import os
 
 class SocketServer:
-    def __init__(self):
-        load_dotenv()
-        self.host = os.getenv("host")
-        self.port = int(os.getenv("port"))
+    def __init__(self, host, port):
+        self.host = host
+        self.port = port
+        self.twitch = None
 
     def start_server(self):
         self.sio = socketio.AsyncServer(async_mode='aiohttp', cors_allowed_origins='*')
@@ -35,6 +33,21 @@ class SocketServer:
     async def add_segment(self, segment):
         print('Emitting add_segment event to clients with segment:', segment)
         await self.sio.emit('add_segment', segment)
+
+    async def connect_broadcaster(self):
+        await self.twitch.broadcaster_login()
+
+    async def connect_broadcaster(self):
+        await self.twitch.bot_login()
+
+    async def setdata(self):
+        pass
+
+    async def getdata(self):
+        pass
+
+    async def createchatcommand(self, data):
+        self.twitch.createcreatechatcommand(data.cmd, data.callback)
 
     def stop_server(self):
         raise GracefulExit

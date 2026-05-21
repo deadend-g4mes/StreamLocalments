@@ -2,16 +2,22 @@ from socketioserver import SocketServer
 import asyncio
 from twitch import TwitchClient
 import threading
+import os
+from dotenv import load_dotenv
 
 async def main():
-    server = SocketServer()
+    load_dotenv()
+    server = SocketServer('127.0.0.1', 6969)
     
     server_thread = threading.Thread(target=server.start_server, daemon=True)
 
     server_thread.start()
 
-    twitch = TwitchClient(server)
-    await twitch.run()
+    twitch = TwitchClient(server, os.getenv("app_secret"), os.getenv("app_id"), os.getenv("neuron_token"), os.getenv("neuron_refresh"), os.getenv("rattman_token"), os.getenv("rattman_token"))
+
+    server.twitch = twitch
+
+    await twitch.bot_login()
 
     while True:
         try:

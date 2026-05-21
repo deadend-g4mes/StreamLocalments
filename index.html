@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#071728">
         <link rel="stylesheet" href="style.css">
         <link rel="shortcut icon" href="">
 
@@ -10,12 +11,53 @@
     </head>
 
     <body>
-        <div class="container">
+        <div class="widgets-container">
             <h1>OBS Widgets</h1>
             <div class="widgets">
-                <a href="Twitch_Wheel/wheel.html" class="widget">Twitch Wheel</a>
-                <a href="Twitch_Chat/chat.html" class="widget">Twitch Chat</a>
+                <div>
+                </div>
+                <a href="Twitch_Wheel/wheel.html" class="widget" aria-label="Open Twitch Wheel">Twitch Wheel</a>
+                <div>
+                </div>
+                <a href="Twitch_Chat/chat.html" class="widget" aria-label="Open Twitch Chat">Twitch Chat</a>
+            </div>
+        </div>
+
+        <div class="twitch_setup">
+            <div class="twitch-embed">
+                <div class="twitch-header">
+                    <h2>Connect to Twitch</h2>
+                    <p>To use the Twitch widgets, you need to connect your Twitch account. Please enter your Twitch App credentials and authenticate with Twitch.</p>
+                </div>
+                <div class="twitch_inputs">
+                    <form>
+                        <label for="app_id">App ID</label>
+                        <input class='app_id' type="text">
+                        <label for="app_secret">App Secret</label>
+                        <input class='app_secret' type="text">
+                    </form>
+                    <button class="setup_app" aria-label="Setup Twitch App">Set App Credentials</button>
+                    <button class="broadcaster_auth" aria-label="Authenticate with Twitch">
+                        <span>
+                            <img class="twitch_logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Twitch_icon_2012.svg/960px-Twitch_icon_2012.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Twitch logo">
+                        </span>
+                        BROADCASTER
+                    </button>
+                    <button class="bot_auth" aria-label="Authenticate with Twitch">
+                        <span>
+                            <img class="twitch_logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Twitch_icon_2012.svg/960px-Twitch_icon_2012.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Twitch logo">
+                        </span>
+                        BOT
+                    </button>
+                    <button class="twitch_connect">
+                        <span>
+                            <img class="twitch_logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Twitch_icon_2012.svg/960px-Twitch_icon_2012.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Twitch logo">
+                        </span>
+                        CONNECT TO TWITCH
+                    </button>
+                </div>
             </div>
         </div>
     </body>
 </html>
+<script type="module" src="script.js"></script>
